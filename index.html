@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nashville Distance Project</title>
+<meta name="claude:search" content="Website for a youth distance running club that coaches middle and high school runners in cross country and track. Baby blue page with orange and deep green blocks, a screen-print style poster of a running roadrunner and stylized running shoe illustrations. Sections cover training groups, upcoming practices from a calendar, coach bios, an Instagram feed and a join form, like a running club or track team homepage.">
+<meta name="description" content="Distance running coaching for Nashville middle and high school runners. Cross country and track training year-round with experienced coaches.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--sky:#bfe6f5;--sky2:#a9dcf0;--orange:#ff5f00;--green:#034537;--leaf:#0b6b47;--cream:#f6f1e4;--ink:#10221d;--muted:#36504a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;font-weight:900;line-height:1.05;margin:0 0 .45em;text-transform:uppercase}
+h1{font-size:clamp(38px,5.6vw,72px);letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.2vw,52px)}
+h3{font-size:22px;font-weight:800}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.k{font:700 17px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--orange);margin-bottom:14px}
+.band{padding-block:clamp(52px,7vw,104px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:999px;background:var(--orange);color:#fff;font:800 15px/1 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn.alt{background:var(--cream);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:var(--green);color:var(--cream)}
+header .wrap{display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px);max-width:none}
+.logo{margin-right:auto;display:block}
+.logo img{height:58px;width:auto}
+nav{display:flex;gap:2px;flex-wrap:wrap;align-items:center}
+nav a{padding:10px 12px;text-decoration:none;font:700 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+nav a:hover{color:var(--orange)}
+nav .btn{min-height:44px;padding:0 18px;margin-left:8px;box-shadow:3px 3px 0 #000;border-color:#000;font-size:13px}
+@media(max-width:780px){nav a:not(.btn){display:none}}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero p.lead{font-size:clamp(18px,1.7vw,21px);color:var(--muted)}
+.ctas{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px}
+.poster{position:relative;border:4px solid var(--ink);box-shadow:12px 12px 0 var(--green);background:var(--leaf);transform:rotate(1.5deg)}
+.poster svg{width:100%;height:auto}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.poster{max-width:460px;margin:0 auto 12px}}
+
+/* shoe parade */
+.parade{background:var(--orange);border-block:4px solid var(--ink);padding:26px max(5vw,16px);overflow:hidden}
+.parade .row{display:flex;gap:clamp(18px,4vw,56px);justify-content:center;align-items:center;flex-wrap:nowrap}
+.parade svg{width:clamp(120px,16vw,210px);flex:none}
+.parade svg:nth-child(odd){transform:rotate(-8deg)}
+.parade svg:nth-child(even){transform:rotate(6deg) translateY(8px)}
+@media(max-width:600px){.parade svg:nth-child(n+4){display:none}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.stats b{display:block;font:900 clamp(26px,3.2vw,42px)/1.1 Montserrat,sans-serif;color:var(--green);white-space:nowrap}
+.stats span{color:var(--muted)}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* approach */
+.cream{background:var(--cream)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:560px){.pillars{grid-template-columns:minmax(0,1fr)}}
+.pillars article{border:3px solid var(--ink);border-radius:16px;padding:22px;background:#fff}
+.pillars article:nth-child(1){background:var(--sky)}
+.pillars article:nth-child(4){background:var(--sky)}
+.pillars h3{font-size:18px}
+.pillars p{color:var(--muted);margin:0}
+
+/* groups */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:30px}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--cream);border:3px solid var(--ink);border-radius:20px;padding:28px;box-shadow:8px 8px 0 var(--ink)}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.card .top svg{width:150px;margin-top:-6px}
+.tag{display:inline-block;background:var(--green);color:var(--cream);padding:5px 14px;border-radius:999px;font:700 15px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.card ul{margin:0;padding-left:20px;color:var(--muted)}
+.card li{margin-bottom:6px}
+.season{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:44px;border:3px solid var(--ink);border-radius:16px;overflow:hidden}
+.season div{padding:18px 16px}
+.season b{display:block;font:800 18px/1.15 Montserrat,sans-serif;text-transform:uppercase}
+.season span{font-size:15px}
+.season div:nth-child(1){background:var(--green);color:var(--cream)}
+.season div:nth-child(2){background:var(--cream)}
+.season div:nth-child(3){background:var(--orange);color:#fff}
+.season div:nth-child(4){background:#fff}
+@media(max-width:700px){.season{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* schedule */
+.sched{background:var(--green);color:var(--cream)}
+.sched .k{color:var(--sky)}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px}
+@media(max-width:760px){.days{grid-template-columns:minmax(0,1fr)}}
+.day{background:var(--sky);color:var(--ink);border:3px solid #000;border-radius:18px;padding:24px;box-shadow:6px 6px 0 var(--orange)}
+.day h3{font-size:30px;margin:0}
+.day .t{font:800 20px/1.4 Montserrat,sans-serif;color:var(--green)}
+.day a{font-weight:600}
+.note{font-size:15px;margin-top:22px;color:#d6e8df}
+.schedhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.schedhead h2{margin:0}
+.schedhead .btn{box-shadow:4px 4px 0 #000;border-color:#000}
+.day .date{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.day .date span{font:700 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+.day .what{font-weight:600;margin-top:6px}
+.day.off{background:var(--cream);box-shadow:6px 6px 0 #000;opacity:.85}
+.day.off .t{text-decoration:line-through}
+#calstatus{font-size:15px;margin:18px 0 0;color:#d6e8df}
+
+/* coaches */
+.coach{display:grid;gap:14px}
+.coach .av{width:92px;height:92px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font:900 32px/1 Montserrat,sans-serif;background:var(--orange);color:#fff}
+.coach:nth-child(2) .av{background:var(--green);color:var(--sky)}
+.coach p{color:var(--muted)}
+
+/* instagram */
+.insta{background:var(--orange);color:#fff;border-block:4px solid var(--ink)}
+.insta .k{color:var(--ink)}
+.instahead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.instahead h2{margin:0}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grid a{display:block;aspect-ratio:1;border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--cream);box-shadow:5px 5px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.grid a:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.grid img{width:100%;height:100%;object-fit:cover}
+@media(prefers-reduced-motion:reduce){.grid a{transition:none}}
+.follow{display:flex;align-items:center;gap:20px;background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:24px 28px;box-shadow:8px 8px 0 var(--ink);text-decoration:none;max-width:640px}
+.follow svg{width:56px;height:56px;flex:none;color:var(--orange)}
+.follow b{display:block;font:800 20px/1.2 Montserrat,sans-serif;text-transform:uppercase;margin-bottom:4px}
+
+/* join */
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:var(--cream);border:3px solid var(--ink);border-radius:20px;padding:26px;box-shadow:8px 8px 0 var(--green)}
+form .full{grid-column:1/-1}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px Barlow,sans-serif;min-height:48px;padding:10px 14px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
+#sent{display:none;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:16px;margin-top:16px}
+.faq details{border-top:2px solid var(--ink);padding:14px 0}
+.faq summary{font-weight:600;cursor:pointer;min-height:28px}
+.faq p{color:var(--muted);margin:8px 0 0}
+
+footer{background:var(--green);color:var(--cream);font-size:15px}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer img{height:70px;width:auto}
+</style>
+</head>
+<body>
+
+<!-- Shared drawings: running shoe and track spike. Colours come from --u (upper), --s (stripe), --o (sole). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .22 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+    <symbol id="shoe" viewBox="0 0 300 160">
+      <ellipse cx="150" cy="150" rx="130" ry="7" fill="#000" opacity=".18"/>
+      <path d="M18 116 C16 132 34 140 66 140 L246 140 C276 140 294 130 292 114 L288 104 L22 104 Z" fill="var(--o)" stroke="#111" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M22 116 L290 116" stroke="#111" stroke-width="3"/>
+      <path d="M40 128 l14 0 M80 128 l14 0 M120 128 l14 0 M160 128 l14 0 M200 128 l14 0 M240 128 l14 0" stroke="#111" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+      <path d="M24 106 C18 78 26 44 50 34 C66 28 86 36 104 52 L146 66 C186 74 228 82 262 92 C284 98 292 104 288 106 Z" fill="var(--u)" stroke="#111" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M40 40 C52 30 74 34 92 48 C80 56 58 56 40 40 Z" fill="#111"/>
+      <path d="M70 104 C96 64 150 64 212 98" fill="none" stroke="#111" stroke-width="20" stroke-linecap="round"/>
+      <path d="M70 104 C96 64 150 64 212 98" fill="none" stroke="var(--s)" stroke-width="12" stroke-linecap="round"/>
+      <path d="M118 58 L196 80" stroke="#111" stroke-width="10" stroke-linecap="round"/>
+      <path d="M124 52 l-6 14 M142 57 l-6 14 M160 62 l-6 14 M178 67 l-6 14" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <path d="M26 66 C30 56 34 50 40 46" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>
+      <path d="M238 88 C256 92 272 96 282 102" stroke="#111" stroke-width="3" fill="none"/>
+    </symbol>
+    <symbol id="spike" viewBox="0 0 300 160">
+      <ellipse cx="150" cy="152" rx="120" ry="6" fill="#000" opacity=".18"/>
+      <path d="M40 112 C40 122 56 126 80 126 L250 120 C274 118 290 112 288 104 L284 98 L44 104 Z" fill="var(--o)" stroke="#111" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M170 124 l4 14 l6 -15 M206 122 l4 14 l6 -15 M240 120 l4 13 l6 -14 M274 114 l3 11 l5 -12" fill="#111" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M44 104 C38 78 42 46 62 38 C78 32 96 40 112 54 L150 64 C192 70 236 78 270 88 C290 94 292 100 286 100 Z" fill="var(--u)" stroke="#111" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M54 44 C66 34 86 38 102 52 C90 58 70 58 54 44 Z" fill="#111"/>
+      <path d="M96 100 L130 66 M118 100 L152 68 M140 98 L174 70" stroke="#111" stroke-width="14" stroke-linecap="round"/>
+      <path d="M96 100 L130 66 M118 100 L152 68 M140 98 L174 70" stroke="var(--s)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M196 74 L248 86" stroke="#111" stroke-width="9" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Nashville Distance Project home"><img src="img/logo.png" alt="Nashville Distance Project logo"></a>
+    <nav>
+      <a href="#approach">Approach</a>
+      <a href="#groups">Groups</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#coaches">Coaches</a>
+      <a class="btn" href="#join">Join</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="band hero" aria-label="Introduction">
+  <div class="wrap">
+    <div>
+      <div class="k">Cross country and track</div>
+      <h1>Distance running club for Nashville middle and high school runners</h1>
+      <p class="lead">NDP running club bridges the gap between school seasons. Year-round cross country and track training that helps young athletes get faster, stay healthy and love the sport.</p>
+      <div class="ctas"><a class="btn" href="#join">Join Here</a><a class="btn alt" href="#schedule">See the schedule</a></div>
+    </div>
+    <figure class="poster" style="margin:0">
+      <svg id="rr" viewBox="0 60 640 380" role="img" aria-label="The NDP logo roadrunner painted in a screen-print style with orange, pink, cream and baby blue on green">
+        <defs>
+          <!-- The bird's exact shape comes from the logo file: its light pixels become the mask, the orange letters drop out. -->
+          <filter id="birdcut" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+            <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 5 0 -3.5" result="c"/>
+            <feComposite in="c" in2="SourceGraphic" operator="in"/>
+          </filter>
+          <filter id="birdline" x="-.05" y="-.05" width="1.1" height="1.1" color-interpolation-filters="sRGB">
+            <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 5 0 -3.5" result="c"/>
+            <feComposite in="c" in2="SourceGraphic" operator="in" result="a"/>
+            <feMorphology in="a" operator="dilate" radius="4" result="d"/>
+            <feFlood flood-color="#10221d"/>
+            <feComposite in2="d" operator="in"/>
+          </filter>
+          <mask id="birdmask" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="500">
+            <image href="img/rr-shape.png" x="0" y="110" width="640" height="270" filter="url(#birdcut)"/>
+          </mask>
+        </defs>
+        <rect width="640" height="500" fill="#0b6b47"/>
+        <g id="bgsplot" fill="#034537" opacity=".85"></g>
+        <ellipse cx="330" cy="400" rx="230" ry="12" fill="#034537"/>
+        <!-- outline -->
+        <image href="img/rr-shape.png" x="0" y="110" width="640" height="270" filter="url(#birdline)"/>
+        <!-- painted bird -->
+        <g mask="url(#birdmask)">
+          <rect x="0" y="100" width="640" height="300" fill="#f6f1e4"/>
+          <!-- baby blue through the swept wings -->
+          <path d="M0 160 C120 150 260 160 400 175 C380 215 300 245 200 240 C120 236 40 230 0 226 Z" fill="#bfe6f5"/>
+          <path d="M0 176 C90 172 170 176 240 186 C200 200 120 204 0 200 Z" fill="#8fcde9"/>
+          <!-- orange across the body -->
+          <path d="M300 200 C360 170 440 170 500 190 C520 240 470 300 380 330 C320 350 250 345 230 310 C250 260 270 220 300 200 Z" fill="#ff5f00"/>
+          <path d="M330 260 C380 240 440 240 470 260 C440 300 380 320 330 318 C320 300 320 276 330 260 Z" fill="#ff8c3f"/>
+          <!-- pink on the neck and head -->
+          <path d="M470 160 C520 150 580 160 620 190 C620 220 590 240 540 236 C500 232 470 210 470 160 Z" fill="#ee8fa6"/>
+          <!-- orange crest -->
+          <path d="M450 110 C500 110 560 130 580 170 C560 190 500 186 470 170 C450 150 444 126 450 110 Z" fill="#ff5f00"/>
+          <!-- dark legs and feet -->
+          <path d="M120 330 C200 320 260 330 300 360 L300 400 L120 400 Z" fill="#10221d"/>
+          <path d="M420 300 C470 300 520 310 560 330 L560 400 L420 400 Z" fill="#10221d"/>
+          <!-- a few bold brush stripes, tiger-poster style -->
+          <g fill="#10221d">
+            <path d="M372 196 C360 220 344 240 322 256 C340 236 352 216 360 194 Z"/>
+            <path d="M410 196 C398 226 380 252 352 274 C374 248 390 224 398 196 Z"/>
+            <path d="M450 206 C440 236 420 262 392 284 C414 258 430 232 438 206 Z"/>
+            <path d="M488 214 C478 240 460 262 434 280 C456 258 470 236 478 214 Z"/>
+            <path d="M520 168 C514 180 504 190 492 196 C502 186 508 176 512 166 Z"/>
+            <path d="M548 172 C544 184 536 194 524 200 C534 190 540 180 542 170 Z"/>
+          </g>
+        </g>
+        <rect width="640" height="500" filter="url(#grain)" fill="#000" opacity=".5"/>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<div class="parade" aria-hidden="true">
+  <div class="row">
+    <svg viewBox="0 0 300 160" style="--u:#bfe6f5;--s:#ff5f00;--o:#034537"><use href="#shoe"/></svg>
+    <svg viewBox="0 0 300 160" style="--u:#034537;--s:#bfe6f5;--o:#f6f1e4"><use href="#spike"/></svg>
+    <svg viewBox="0 0 300 160" style="--u:#f6f1e4;--s:#0b6b47;--o:#bfe6f5"><use href="#shoe"/></svg>
+    <svg viewBox="0 0 300 160" style="--u:#bfe6f5;--s:#034537;--o:#ff5f00"><use href="#spike"/></svg>
+    <svg viewBox="0 0 300 160" style="--u:#0b6b47;--s:#ff5f00;--o:#f6f1e4"><use href="#shoe"/></svg>
+  </div>
+</div>
+
+<section class="band" aria-label="At a glance">
+  <div class="wrap stats">
+    <div><b>MS + HS</b><span>Middle and high school runners</span></div>
+    <div><b>3 days</b><span>Coached sessions every week</span></div>
+    <div><b>Since 2006</b><span>Coaching endurance athletes</span></div>
+    <div><b>XC + track</b><span>Training that bridges both seasons</span></div>
+  </div>
+</section>
+
+<section class="band cream" id="approach">
+  <div class="wrap two">
+    <div>
+      <div class="k">Our approach</div>
+      <h2>Coaching built for growing athletes</h2>
+      <p>Nashville Distance Project is a club team for young distance runners. We coach the gaps between school seasons so athletes arrive at cross country and track fit, confident and ready to race.</p>
+      <p>Every runner gets a plan that fits their age, experience and school season. Long-term development comes first: no shortcuts, no burnout.</p>
+    </div>
+    <div class="pillars">
+      <article><h3>Smart progression</h3><p>Mileage and intensity build gradually, matched to each runner's experience, training age and growth.</p></article>
+      <article><h3>Structured workouts</h3><p>Tempo runs, intervals and long runs with a clear purpose, plus drills and strength work that keep runners healthy.</p></article>
+      <article><h3>A team to train with</h3><p>Runners from schools across Nashville push each other, make friends and learn what it takes to race well.</p></article>
+      <article><h3>Race and college guidance</h3><p>Help with race plans and goals, and for high schoolers, what college running looks like and how to get there.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="groups">
+  <div class="wrap">
+    <div class="k">Training groups</div>
+    <h2>The right work for every runner</h2>
+    <p>Runners train in groups by age and experience, so a brand-new runner and a seasoned varsity racer each get what they need.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="top"><span class="tag">Foundations</span><svg viewBox="0 0 300 160" aria-hidden="true" style="--u:#ff5f00;--s:#bfe6f5;--o:#034537"><use href="#shoe"/></svg></div>
+        <h3>Middle school</h3>
+        <p>An introduction to real distance training, with the emphasis on fun, form and good habits.</p>
+        <ul>
+          <li>Running form, drills and coordination</li>
+          <li>Short, playful speed sessions and relays</li>
+          <li>Building an aerobic base safely</li>
+          <li>Learning how to pace and how to race</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="top"><span class="tag">Performance</span><svg viewBox="0 0 300 160" aria-hidden="true" style="--u:#034537;--s:#ff5f00;--o:#bfe6f5"><use href="#spike"/></svg></div>
+        <h3>High school</h3>
+        <p>Focused training for runners who want to compete at a high level in cross country, the 1600 and the 3200.</p>
+        <ul>
+          <li>Periodized plans around school seasons</li>
+          <li>Threshold, interval and long-run progressions</li>
+          <li>Strength, mobility and injury prevention</li>
+          <li>Race strategy and college recruiting guidance</li>
+        </ul>
+      </div>
+    </div>
+    <div class="season" role="list" aria-label="How the year fits together">
+      <div role="listitem"><b>Cross country</b><span>Aug–Nov · alongside school teams</span></div>
+      <div role="listitem"><b>Winter build</b><span>Dec–Jan · base and indoor track</span></div>
+      <div role="listitem"><b>Track</b><span>Feb–May · speed and racing</span></div>
+      <div role="listitem"><b>Summer base</b><span>Jun–Jul · mileage for fall</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sched" id="schedule">
+  <div class="wrap">
+    <div class="k">Practice</div>
+    <div class="schedhead">
+      <h2 id="schedtitle">This Week's Schedule</h2>
+      <a class="btn" id="subscribe" href="#" hidden>Add to my calendar</a>
+    </div>
+    <!-- Live practices from Google Calendar replace these cards when the calendar loads. These regular times show if it can't. -->
+    <div class="days" id="days">
+      <div class="day" data-dow="2"><div class="date"><h3>Tuesday</h3><span></span></div><div class="t">3:45 – 5:15 pm</div><a href="https://maps.google.com/?q=Harpeth+Hall+School%2C+3801+Hobbs+Rd%2C+Nashville%2C+TN+37215">Harpeth Hall School</a></div>
+      <div class="day" data-dow="4"><div class="date"><h3>Thursday</h3><span></span></div><div class="t">3:45 – 5:15 pm</div><a href="https://maps.google.com/?q=Harpeth+Hall+School%2C+3801+Hobbs+Rd%2C+Nashville%2C+TN+37215">Harpeth Hall School</a></div>
+      <div class="day" data-dow="6"><div class="date"><h3>Saturday</h3><span></span></div><div class="t">7:30 – 9:30 am</div><div class="what">Long run</div><a href="https://maps.google.com/?q=Woodmont+Park%2C+912+Estes+Rd%2C+Nashville%2C+TN+37215">Woodmont Park</a></div>
+    </div>
+    <p id="calstatus" hidden></p>
+    <p class="note">Times can shift with school seasons and weather. Registered families get updates directly, and we post on <a href="https://www.instagram.com/nashdistanceproject/">Instagram @nashdistanceproject</a>.</p>
+  </div>
+</section>
+
+<section class="band cream" id="coaches">
+  <div class="wrap">
+    <div class="k">Coaches</div>
+    <h2>Who you'll train with</h2>
+    <div class="cards">
+      <article class="card coach">
+        <div class="av" aria-hidden="true">LS</div>
+        <h3>Leah Soro Skinner</h3>
+        <p>Coach Skinner competed in cross-country and the 5k for the University of Tennessee (GO VOLS). She helped her team earn an SEC XC Title, a Regional XC Title, and was named All-SEC and All-Region in both XC and track. She has been coaching track and endurance running since 2006.</p>
+      </article>
+      <article class="card coach">
+        <div class="av" aria-hidden="true">GS</div>
+        <h3>Gray Skinner</h3>
+        <p>Coach Gray is a former TN State standout sprinter who started triathlons at the University of North Carolina, Chapel Hill. He moved into cycling and earned a professional contract in his senior year. After racing bikes, Gray entered law school at the University of Tennessee, where he continued his athletic pursuits in Ironman triathlon, earning his professional card within a year. Gray started triathlon and cycling coaching in 2013.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band insta" id="instagram" aria-labelledby="insta-h">
+  <div class="wrap">
+    <div class="k">Instagram</div>
+    <div class="instahead">
+      <h2 id="insta-h">Follow the roadrunners</h2>
+      <a class="btn alt" href="https://www.instagram.com/nashdistanceproject/">@nashdistanceproject</a>
+    </div>
+    <!-- Latest posts replace this card when the feed loads. -->
+    <div id="feed">
+      <a class="follow" href="https://www.instagram.com/nashdistanceproject/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.6" cy="6.4" r="1.4" fill="currentColor"/></svg>
+        <span><b>Practices, meets and race-day photos</b>See the latest from NDP on Instagram</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="join">
+  <div class="wrap two">
+    <div>
+      <div class="k">Join</div>
+      <h2>Join Nashville Distance Project</h2>
+      <p>Tell us a little about your runner and we'll reply with schedule details and next steps.</p>
+      <p>Prefer email? Write to <a href="mailto:lsoroskinner@gmail.com?subject=NDP%20inquiry">lsoroskinner@gmail.com</a>.</p>
+      <div class="faq">
+        <details><summary>Does my runner need experience?</summary><p>No. New runners are welcome, especially in the middle school group. We place each athlete by experience, not just age.</p></details>
+        <details><summary>Can my runner still run for their school team?</summary><p>Yes. NDP is built to work alongside school cross country and track, and we coordinate training so runners aren't overloaded.</p></details>
+        <details><summary>What should they bring?</summary><p>Running shoes, water, and weather-appropriate layers. A watch is helpful but not required.</p></details>
+      </div>
+    </div>
+    <div>
+      <form id="f">
+        <label>Parent or guardian name<input id="pname" name="pname" autocomplete="name" required></label>
+        <label>Email<input id="email" name="email" type="email" autocomplete="email" required></label>
+        <label>Runner's name<input id="rname" name="rname" required></label>
+        <label>School level
+          <select id="level" name="level" required>
+            <option value="">Choose</option>
+            <option>Middle school</option><option>High school</option>
+          </select>
+        </label>
+        <label class="full">School<input id="school" name="school"></label>
+        <label class="full">Running experience and goals<textarea id="goals" name="goals" placeholder="School team, recent times, what they'd like to work on"></textarea></label>
+        <div class="full"><button class="btn" type="submit">Send inquiry</button></div>
+      </form>
+      <div id="sent" role="status"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <img src="img/logo.png" alt="Nashville Distance Project">
+    <span>© <span id="yr">2026</span> Nashville Distance Project · Nashville, TN<br><a href="https://www.instagram.com/nashdistanceproject/">Instagram</a> · <a href="mailto:lsoroskinner@gmail.com">lsoroskinner@gmail.com</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // ---- Practice schedule from Google Calendar ----
+  // Fill these two in to show live practices. The calendar must be public
+  // (Google Calendar > Settings > the calendar > "Make available to public").
+  // CALENDAR_ID: Settings > the calendar > "Integrate calendar" > Calendar ID.
+  // API_KEY: a Google Calendar API key from Google Cloud Console, restricted to this website's address.
+  const CALENDAR_ID = 'ec2ea76113d73a52ed12c0a35fb57d9c881fa3c1b8e31c715b73459e36b93698@group.calendar.google.com';
+  const API_KEY = 'AIzaSyBzTaCn2613XUHQ4ti5IzHm9JNAFXokCV8';
+  const SHOW = 10;                // most items to show from the next 7 days
+  const TZ = 'America/Chicago';
+
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt = (d, o) => new Intl.DateTimeFormat('en-US', {timeZone: TZ, ...o}).format(d);
+  const time = d => fmt(d, {hour: 'numeric', minute: '2-digit'}).toLowerCase().replace(' ', '\u00a0');
+  const card = ev => {
+    const allDay = !ev.start.dateTime;
+    const s = new Date(ev.start.dateTime || ev.start.date + 'T12:00:00');
+    const e = new Date(ev.end?.dateTime || s);
+    const off = /cancel/i.test(ev.summary || '');
+    const when = allDay ? 'All day' : `${time(s)} – ${time(e)}`;
+    const place = ev.location ? `<a href="https://maps.google.com/?q=${encodeURIComponent(ev.location)}">${esc(ev.location.split(',')[0])}</a>` : '';
+    return `<div class="day${off ? ' off' : ''}">
+      <div class="date"><h3>${esc(fmt(s, {weekday: 'long'}))}</h3><span>${esc(fmt(s, {month: 'short', day: 'numeric'}))}</span></div>
+      <div class="t">${esc(when)}</div>
+      ${ev.summary ? `<div class="what">${esc(ev.summary)}</div>` : ''}
+      ${place}
+    </div>`;
+  };
+
+  // Backup cards: date each one for the next 7 days (Nashville time) and put them in order.
+  {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone: TZ, year: 'numeric', month: 'numeric', day: 'numeric'}).formatToParts(new Date()).map(x => [x.type, x.value]));
+    const today = new Date(Date.UTC(+p.year, +p.month - 1, +p.day, 12));
+    const box = document.getElementById('days');
+    const cards = [...box.querySelectorAll('.day[data-dow]')].map(c => {
+      const ahead = (+c.dataset.dow - today.getUTCDay() + 7) % 7;
+      const d = new Date(today.getTime() + ahead * 864e5);
+      c.querySelector('.date span').textContent = new Intl.DateTimeFormat('en-US', {timeZone: 'UTC', month: 'short', day: 'numeric'}).format(d);
+      return [ahead, c];
+    });
+    cards.sort((a, b) => a[0] - b[0]).forEach(([, c]) => box.appendChild(c));
+  }
+
+  if (CALENDAR_ID && API_KEY) {
+    const sub = document.getElementById('subscribe');
+    sub.href = 'https://calendar.google.com/calendar/u/0/r?cid=' + encodeURIComponent(CALENDAR_ID);
+    sub.hidden = false;
+    const url = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(CALENDAR_ID)}/events?` + new URLSearchParams({
+      key: API_KEY, singleEvents: 'true', orderBy: 'startTime', maxResults: String(SHOW), timeMin: new Date().toISOString(), timeMax: new Date(Date.now() + 7 * 864e5).toISOString()
+    });
+    fetch(url).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(data => {
+      const items = (data.items || []).filter(ev => ev.status !== 'cancelled');
+      const status = document.getElementById('calstatus');
+      if (!items.length) { document.getElementById('days').innerHTML = ''; status.textContent = 'No practices are scheduled in the next 7 days. Check back soon.'; status.hidden = false; return; }
+      // Heading stays "This Week's Schedule".
+      document.getElementById('days').innerHTML = items.map(card).join('');
+    }).catch(() => {
+      // Keep the regular weekly schedule if the calendar can't be reached.
+    });
+  }
+
+  // ---- Instagram feed ----
+  // Instagram doesn't let a plain website read posts directly, so the feed comes from a free
+  // feed service (Behold, behold.so) connected to @nashdistanceproject. Paste its JSON feed URL here.
+  const INSTAGRAM_FEED = '';
+  if (INSTAGRAM_FEED) {
+    fetch(INSTAGRAM_FEED).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(data => {
+      const posts = (Array.isArray(data) ? data : data.posts || []).slice(0, 6);
+      if (!posts.length) return;
+      const tile = p => {
+        const img = p.sizes?.medium?.mediaUrl || p.thumbnailUrl || p.mediaUrl;
+        const alt = (p.prunedCaption || p.caption || 'Instagram post from NDP').slice(0, 120);
+        return `<a href="${esc(p.permalink)}"><img src="${esc(img)}" alt="${esc(alt)}" loading="lazy"></a>`;
+      };
+      const feed = document.getElementById('feed');
+      feed.className = 'grid';
+      feed.innerHTML = posts.map(tile).join('');
+    }).catch(() => {
+      // Keep the follow card if the feed can't be reached.
+    });
+  }
+
+  // Background splotches for the roadrunner poster (fixed seed, so it always draws the same).
+  let s = 7;
+  const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const blobs = [];
+  for (let i = 0; i < 14; i++) {
+    const x = r() * 640, y = r() * 500, w = 30 + r() * 70, h = 20 + r() * 50;
+    blobs.push(`<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${w.toFixed(0)}" ry="${h.toFixed(0)}" transform="rotate(${(r() * 60 - 30).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"/>`);
+  }
+  document.getElementById('bgsplot').innerHTML = blobs.join('');
+
+  const f = document.getElementById('f'), sent = document.getElementById('sent');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    const body = `Parent/guardian: ${d.pname}\nEmail: ${d.email}\nRunner: ${d.rname}\nSchool level: ${d.level}\nSchool: ${d.school}\n\n${d.goals}`;
+    sent.style.display = 'block';
+    sent.textContent = 'Your email app should open with this inquiry filled in. If it doesn\u2019t, send the details to lsoroskinner@gmail.com.';
+    location.href = 'mailto:lsoroskinner@gmail.com?subject=' + encodeURIComponent('NDP inquiry: ' + d.rname) + '&body=' + encodeURIComponent(body);
+  });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
